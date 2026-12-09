@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arix Games</title>
+<meta name="claude:search" content="Arix Games is a small game studio website with two downloadable top-down shooter games for PC, Street Strike and Forest Escape: Road to India. Visitors read about each game and use an Install button to download a Windows .exe file. Bold cobalt and yellow arcade look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#EEF0FF;--ink:#14163F;--muted:#4A4E7A;--hero:#2B35F0;--hero-ink:#FFFFFF;--sun:#FFD23F;--card:#FFFFFF;--line:#C9CDF5;--mint:#7BE0B5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1030;--ink:#ECEEFF;--muted:#A5A9D8;--hero:#2B35F0;--card:#1A1C4A;--line:#33377E}}
+:root[data-theme="dark"]{--bg:#0F1030;--ink:#ECEEFF;--muted:#A5A9D8;--hero:#2B35F0;--card:#1A1C4A;--line:#33377E}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;font-size:17px}
+a,button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{background:var(--hero);color:var(--hero-ink);padding:28px clamp(20px,5vw,72px) 72px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px}
+.logo i{width:26px;height:26px;background:var(--sun);display:block;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.top a{color:inherit;text-decoration:none;border-bottom:2px solid var(--sun)}
+h1{margin:64px 0 0;font-weight:800;font-size:clamp(64px,17vw,230px);line-height:.82;letter-spacing:-.045em;font-variation-settings:"opsz" 96}
+h1 span{display:block;color:var(--sun)}
+.lede{max-width:34ch;font-size:clamp(19px,2.4vw,26px);margin:36px 0 0;line-height:1.3}
+.go{display:inline-block;margin-top:28px;background:var(--sun);color:#14163F;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none}
+.deco{position:absolute;right:-40px;bottom:-60px;width:min(46vw,520px);opacity:.9;pointer-events:none}
+main{padding:72px clamp(20px,5vw,72px) 24px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;max-width:1200px;margin:0 auto}
+.g{background:var(--card);border:2px solid var(--ink);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:16/8;border-bottom:2px solid var(--ink);display:block;width:100%}
+.body{padding:26px 28px 30px;display:flex;flex-direction:column;gap:14px;flex:1}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{background:var(--ink);color:var(--bg);font-weight:800;border-radius:8px;padding:2px 12px;font-size:18px}
+.file{color:var(--muted);font-size:15px}
+h2{margin:0;font-size:clamp(30px,4vw,42px);line-height:1;letter-spacing:-.025em;font-weight:800}
+p{margin:0;color:var(--muted)}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.keys li{border:1.5px solid var(--line);border-radius:10px;padding:3px 10px;font-size:14.5px}
+.keys b{font-weight:800;color:var(--ink)}
+.install{margin-top:auto;align-self:flex-start;background:var(--hero);color:#fff;border:0;cursor:pointer;font-weight:800;font-size:18px;padding:15px 30px;border-radius:999px;display:flex;gap:10px;align-items:center}
+.install:hover{background:#1E27C4}
+.need{max-width:1200px;margin:56px auto 0;padding:28px 0 56px;border-top:2px solid var(--line);display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between;color:var(--muted)}
+.need strong{color:var(--ink)}
+code{background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:1px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:var(--ink);word-break:break-all}
+.veil{position:fixed;inset:0;background:rgba(10,11,40,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.veil.on{display:flex}
+.dlg{background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:26px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:30px}
+.dlg h3{margin:0 0 4px;font-size:30px;letter-spacing:-.02em}
+.dlg ol{padding-left:22px;margin:20px 0;display:grid;gap:14px}
+.dlg li::marker{font-weight:800;color:var(--hero)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dl{display:inline-block;text-decoration:none;background:var(--sun);color:#14163F;border:2px solid #14163F;font-weight:800;padding:13px 26px;border-radius:999px;cursor:pointer}
+.x{background:none;border:2px solid var(--line);color:var(--ink);padding:11px 22px;border-radius:999px;cursor:pointer}
+.msg{min-height:1.5em;margin-top:14px;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.deco{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><div class="logo"><i></i>Arix Games</div><a href="#games">Play</a></div>
+  <h1>Arix<span>Games</span></h1>
+  <p class="lede">Two top-down shooters you can run on your own computer. Download, open, play.</p>
+  <a class="go" href="#games">See the games</a>
+  <svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FFD23F" stroke-width="6"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="52"/></g><path d="M100 12v176M12 100h176" stroke="#FFD23F" stroke-width="6"/></svg>
+</header>
+<main id="games">
+  <div class="games">
+    <article class="g">
+      <svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Top-down city with roads, buildings and a car">
+        <rect width="320" height="160" fill="#3B4066"/>
+        <rect x="0" y="62" width="320" height="36" fill="#23264A"/><rect x="142" y="0" width="36" height="160" fill="#23264A"/>
+        <g stroke="#FFD23F" stroke-width="3" stroke-dasharray="14 12"><path d="M0 80h320M160 0v160"/></g>
+        <g fill="#7C84B8"><rect x="14" y="10" width="90" height="38" rx="3"/><rect x="200" y="12" width="94" height="36" rx="3"/><rect x="18" y="112" width="96" height="36" rx="3"/><rect x="204" y="110" width="90" height="40" rx="3"/></g>
+        <g fill="#A9B0E0"><rect x="26" y="18" width="30" height="22"/><rect x="214" y="20" width="36" height="20"/><rect x="30" y="120" width="34" height="20"/></g>
+        <rect x="60" y="71" width="34" height="18" rx="5" fill="#FF4D3D"/><rect x="80" y="74" width="9" height="12" fill="#FFD23F"/>
+        <circle cx="235" cy="80" r="7" fill="#7BE0B5"/><path d="M235 80h22" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div class="body">
+        <div class="row"><span class="tag">v1</span><span class="file">mygame.exe · 15.2 MB</span></div>
+        <h2>Street Strike</h2>
+        <p>A fast city shooter. Pick from five weapons, steal a car or bike, dash through traffic and patch yourself up mid-fight.</p>
+        <ul class="keys"><li><b>WASD</b> move</li><li><b>Mouse</b> aim and fire</li><li><b>1–5</b> weapons</li><li><b>R</b> reload</li><li><b>F</b> car or bike</li><li><b>E</b> dash</li><li><b>Q</b> heal</li></ul>
+        <button class="install" data-g="v1">Install Street Strike</button>
+      </div>
+    </article>
+    <article class="g">
+      <svg class="art" viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Top-down forest with trees, a dirt road and a wolf">
+        <rect width="320" height="160" fill="#2F6B4A"/>
+        <path d="M-10 120C70 90 120 130 190 90S290 60 330 70" stroke="#C99A62" stroke-width="22" fill="none"/>
+        <g fill="#1E4D35"><circle cx="30" cy="30" r="22"/><circle cx="110" cy="24" r="26"/><circle cx="210" cy="26" r="22"/><circle cx="290" cy="34" r="26"/><circle cx="60" cy="140" r="24"/><circle cx="250" cy="138" r="26"/></g>
+        <g fill="#3E8A5E"><circle cx="30" cy="30" r="12"/><circle cx="110" cy="24" r="14"/><circle cx="210" cy="26" r="12"/><circle cx="290" cy="34" r="14"/><circle cx="60" cy="140" r="13"/><circle cx="250" cy="138" r="14"/></g>
+        <rect x="140" y="104" width="30" height="16" rx="4" fill="#FFD23F"/>
+        <ellipse cx="228" cy="92" rx="12" ry="6" fill="#C9CCD8"/><circle cx="238" cy="91" r="4" fill="#C9CCD8"/>
+      </svg>
+      <div class="body">
+        <div class="row"><span class="tag">v2</span><span class="file">mygame2.exe · 15.3 MB</span></div>
+        <h2>Forest Escape: Road to India</h2>
+        <p>Survive the wolves, earn money, build a house and find your way out on the road to India. Talk to people you meet along the way.</p>
+        <ul class="keys"><li><b>WASD</b> move</li><li><b>Click / Space</b> shoot</li><li><b>E</b> car or bike</li><li><b>T</b> talk</li><li><b>B</b> build house</li><li><b>M</b> India map</li><li><b>R</b> get up</li></ul>
+        <button class="install" data-g="v2">Install Forest Escape</button>
+      </div>
+    </article>
+  </div>
+  <section class="need">
+    <div><strong>What you need</strong><br>Nothing to install. Just the .exe file.</div>
+    <div><strong>How to play</strong><br>Download it, then double-click to run.</div>
+    <div><strong>Works on</strong><br>Windows PC.</div>
+  </section>
+</main>
+
+<div class="veil" id="veil"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <h3 id="dt"></h3><p id="ds"></p>
+  <ol>
+    <li>Press the download button below.</li>
+    <li>Open the downloaded <code id="run"></code> file.</li>
+    <li>If Windows shows a blue “protected your PC” screen, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+  </ol>
+  <div class="btns"><a class="dl" id="dl" href="mygame.exe" download>Download game</a><button class="x" id="close">Close</button></div>
+  <div class="msg" id="msg" role="status"></div>
+</div></div>
+
+<script>
+const D={
+ v1:{name:"Street Strike",file:"mygame.exe"},
+ v2:{name:"Forest Escape: Road to India",file:"mygame2.exe"}
+};
+let cur=null;
+const $=id=>document.getElementById(id), veil=$("veil"), msg=$("msg");
+function open(k,btn){cur=k;$("dt").textContent="Install "+D[k].name;$("ds").textContent="File name: "+D[k].file;$("run").textContent=D[k].file;$("dl").setAttribute("href",D[k].file);$("dl").setAttribute("download",D[k].file);msg.textContent="";veil.classList.add("on");$("dl").focus();veil._from=btn}
+function close(){veil.classList.remove("on");if(veil._from)veil._from.focus()}
+document.querySelectorAll(".install").forEach(b=>b.addEventListener("click",()=>open(b.dataset.g,b)));
+$("close").addEventListener("click",close);
+veil.addEventListener("click",e=>{if(e.target===veil)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&veil.classList.contains("on"))close()});
+$("dl").addEventListener("click",()=>{msg.textContent="Downloading "+D[cur].file+"… open it when it finishes."});
+</script>
+</body>
+</html>
